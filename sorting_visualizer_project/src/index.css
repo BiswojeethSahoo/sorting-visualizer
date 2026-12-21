@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    --background: 210 17% 98%;
+    --foreground: 221 39% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 221 39% 11%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.5rem;
+
+    /* Crisp Bar Colors */
+    --bar-default: 221 83% 53%;
+    --bar-comparing: 38 92% 50%;
+    --bar-swapping: 0 84% 60%;
+    --bar-sorted: 158 64% 52%;
+    --bar-pivot: 243 75% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: #F8F9FA;
+    color: #111827;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #111827;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .mono, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .visualization-canvas {
+    @apply w-full h-80 bg-white rounded-lg border border-[#E5E7EB] overflow-hidden;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .algo-card {
+    @apply bg-white rounded-lg border border-[#E5E7EB] p-5 transition-all duration-200;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+  }
+
+  .stat-badge {
+    @apply inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-medium text-[#111827];
+  }
+
+  .bar-default {
+    background: #2563EB;
+  }
+
+  .bar-comparing {
+    background: #F59E0B;
+  }
+
+  .bar-swapping {
+    background: #EF4444;
+  }
+
+  .bar-sorted {
+    background: #10B981;
+  }
+
+  .bar-pivot {
+    background: #6366F1;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

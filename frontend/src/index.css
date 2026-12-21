@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 22% 97%;
+    --foreground: 160 21% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 21% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 21% 13%;
+    --primary: 160 43% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 145 17% 93%;
+    --secondary-foreground: 160 21% 18%;
+    --muted: 145 15% 94%;
+    --muted-foreground: 155 8% 44%;
+    --accent: 75 72% 77%;
+    --accent-foreground: 160 21% 15%;
+    --destructive: 5 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 13% 87%;
+    --input: 150 13% 87%;
+    --ring: 160 43% 32%;
+    --radius: 0.85rem;
+    --algo-bubble: 9 77% 67%;
+    --algo-selection: 257 59% 69%;
+    --algo-insertion: 202 75% 65%;
+    --algo-merge: 160 47% 49%;
+    --algo-quick: 35 78% 59%;
+    --bar-default: 160 37% 67%;
+    --bar-comparing: 43 90% 64%;
+    --bar-swapping: 9 77% 67%;
+    --bar-sorted: 148 55% 53%;
+    --bar-pivot: 257 59% 69%;
+    --gradient-bubble: linear-gradient(90deg, hsl(9 77% 67%), hsl(9 77% 57%));
+    --gradient-selection: linear-gradient(90deg, hsl(257 59% 69%), hsl(257 59% 59%));
+    --gradient-insertion: linear-gradient(90deg, hsl(202 75% 65%), hsl(202 75% 55%));
+    --gradient-merge: linear-gradient(90deg, hsl(160 47% 49%), hsl(160 47% 39%));
+    --gradient-quick: linear-gradient(90deg, hsl(35 78% 59%), hsl(35 78% 49%));
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 160 21% 13%;
+    --sidebar-primary: 160 43% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 145 17% 93%;
+    --sidebar-accent-foreground: 160 21% 18%;
+    --sidebar-border: 150 13% 87%;
+    --sidebar-ring: 160 43% 32%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-feature-settings: 'ss01' on;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid hsl(var(--primary) / 0.35);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  code,
+  pre,
+  .mono,
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .algo-card {
+    @apply rounded-2xl border bg-card;
+    box-shadow: 0 4px 16px hsl(160 22% 16% / 0.045);
+  }
+
+  .visualization-canvas {
+    @apply relative w-full overflow-hidden;
+    height: clamp(250px, 31vw, 350px);
+    border: 1px solid hsl(150 13% 87% / 0.12);
+    border-radius: 16px;
+    background:
+      radial-gradient(ellipse at 50% 100%, hsl(160 31% 25% / 0.55), transparent 58%),
+      #14231f;
+  }
+
+  .font-display {
+    font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
